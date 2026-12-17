@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="theme-color" content="#111f23">
+   <meta name="description" content="Play two-player Uno at the After Hours card table.">
+   <title>Uno After Hours</title>
+   <link rel="stylesheet" href="/style.css">
+   <script src="/app.js" defer></script>
+</head>
+<body>
+   <header class="top">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">U</span><span>UNO <small>AFTER HOURS</small></span></div>
+      <div id="account-bar" hidden>
+         <button type="button" id="menu-button" class="quiet">Main Menu</button>
+         <button type="button" id="logout-button" class="quiet">Log out</button>
+         <span id="coin-badge" class="balance"></span>
+      </div>
+   </header>
+   <main id="screen"><p role="status">Opening the card room…</p></main>
+   <div id="connection" class="connection" role="status" hidden></div>
+   <template id="auth-template">
+      <section class="entry">
+         <div class="entry-art">
+            <p class="kicker">THE CARD ROOM</p>
+            <h1>Uno<br>After Hours</h1>
+            <p>Match the color. Beat your opponent to the last card.</p>
+            <div class="fan" aria-hidden="true">
+               <span class="card red"><b>7</b></span>
+               <span class="card blue"><b>↺</b></span>
+               <span class="card wild"><b>UNO</b></span>
+            </div>
+         </div>
+         <section class="auth-panel">
+            <p class="kicker" id="auth-kicker"></p>
+            <h2 id="auth-heading"></h2>
+            <p id="auth-description"></p>
+            <form id="auth-form" novalidate>
+               <label for="username">Username</label>
+               <input id="username" name="username" autocomplete="username" maxlength="24" spellcheck="false">
+               <label for="password">Password</label>
+               <input id="password" name="password" type="password" maxlength="128">
+               <label class="remember" id="remember-row"><input type="checkbox" id="remember"> Remember username</label>
+               <fieldset id="starter-row" hidden>
+                  <legend>Choose a starter card back</legend>
+                  <div class="starter-options">
+                     <label><input type="radio" name="back" value="ember"><span class="swatch ember"></span>Ember</label>
+                     <label><input type="radio" name="back" value="tide"><span class="swatch tide"></span>Tide</label>
+                     <label><input type="radio" name="back" value="orchid"><span class="swatch orchid"></span>Orchid</label>
+                  </div>
+               </fieldset>
+               <button id="auth-submit" class="primary" type="submit"></button>
+            </form>
+            <button id="auth-switch" class="quiet" type="button"></button>
+         </section>
+      </section>
+   </template>
+</body>
+</html>
